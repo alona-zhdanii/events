@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Events Homework</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    #editor {
+      border: 1px solid #333;
+      padding: 10px;
+      width: 400px;
+      min-height: 100px;
+    }
+    textarea {
+      width: 400px;
+      height: 100px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>1. Редагування тексту</h2>
+<div id="editor">Це текст для редагування</div>
+
+<script>
+let isEditing = false;
+let editor = document.getElementById('editor');
+
+document.addEventListener('keydown', function (e) {
+  if (e.ctrlKey && e.key === 'e') {
+    e.preventDefault();
+    if (!isEditing) {
+      const text = editor.innerText;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.id = 'editor';
+      editor.replaceWith(textarea);
+      editor = textarea;
+      isEditing = true;
+    }
+  }
+
+  if (e.ctrlKey && e.key === 's') {
+    e.preventDefault();
+    if (isEditing) {
+      const text = editor.value;
+      const div = document.createElement('div');
+      div.id = 'editor';
+      div.innerText = text;
+      editor.replaceWith(div);
+      editor = div;
+      isEditing = false;
+    }
+  }
+});
+</script>
+
+<h2>2. Таблиця</h2>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th id="sort">Вік</th>
+    </tr>
+  </thead>
+  <tbody id="tableBody">
+    <tr><td>25</td></tr>
+    <tr><td>3</td></tr>
+    <tr><td>18</td></tr>
+    <tr><td>40</td></tr>
+  </tbody>
+</table>
+
+<script>
+let asc = true;
+
+document.getElementById('sort').onclick = function () {
+  const tbody = document.getElementById('tableBody');
+  const rows = Array.from(tbody.rows);
+
+  rows.sort((a, b) => {
+    return asc
+      ? Number(a.cells[0].innerText) - Number(b.cells[0].innerText)
+      : Number(b.cells[0].innerText) - Number(a.cells[0].innerText);
+  });
+
+  asc = !asc;
+  tbody.append(...rows);
+};
+</script>
+
+<h2>3. Зміна розміру блоку</h2>
+
+<div id="box">
+  Текст у блоці
+  <div id="resizer"></div>
+</div>
+
+<style>
+#box {
+  width: 200px;
+  height: 100px;
+  border: 2px solid black;
+  position: relative;
+  padding: 10px;
+}
+
+#resizer {
+  width: 10px;
+  height: 10px;
+  background: black;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  cursor: se-resize;
+}
+</style>
+
+<script>
+const box = document.getElementById('box');
+const resizer = document.getElementById('resizer');
+
+resizer.addEventListener('mousedown', function (e) {
+  document.onmousemove = function (e) {
+    box.style.width = e.pageX - box.offsetLeft + 'px';
+    box.style.height = e.pageY - box.offsetTop + 'px';
+  };
+
+  document.onmouseup = function () {
+    document.onmousemove = null;
+  };
+});
+</script>
+
+</body>
+</html>
